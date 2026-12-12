@@ -124,6 +124,54 @@ function saveProducts(products) {
     localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
 }
 
+// ==============================================================================
+// AWS DYNAMODB CONNECTION - LOAD INVENTORY
+// ==============================================================================
+
+const AWS_GET_PRODUCTS_URL =
+    "https://44glwkead8.execute-api.us-west-1.amazonaws.com/dev/api/get/allproducts";
+
+async function loadProductsFromAWS() {
+    try {
+        console.log("Loading inventory from AWS DynamoDB...");
+
+        const response = await fetch(AWS_GET_PRODUCTS_URL);
+
+        if (!response.ok) {
+            throw new Error("AWS GET API failed. Status: " + response.status);
+        }
+
+        const data = await response.json();
+
+        // Convert AWS product format into the format used by this website
+        const awsProducts = data.products.map(product => ({
+            id: product.productId,
+            barcode: product.productId,
+            name: product.partName,
+            category: product.category,
+            quantity: Number(product.availableQty),
+            minStock: Number(product.minRequired)
+        }));
+
+        // Replace locally cached products with the AWS inventory
+        saveProducts(awsProducts);
+
+        console.log("AWS inventory loaded successfully:", awsProducts);
+
+        return true;
+
+    } catch (error) {
+        console.error("AWS Inventory Loading Error:", error);
+
+        showToast(
+            "Could not load inventory from AWS. Please check your connection.",
+            "danger"
+        );
+
+        return false;
+    }
+}
+
 /**
  * Gets transaction history from LocalStorage.
  * Returns an empty array if none exist (does not seed dummy transactions).
@@ -242,7 +290,7 @@ Dispatcher: Amazon SNS Automation Service`,
 // ==============================================================================
 // 4. TAB NAVIGATION & INITIALIZATION
 // ==============================================================================
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
     // 1. Initialize clock
     updateClock();
     setInterval(updateClock, 1000);
@@ -261,7 +309,13 @@ document.addEventListener("DOMContentLoaded", () => {
     setupGlobalActionListeners();
 
     // 4. Remove original demo items once, then load & render all screens
+    // 4. Remove original demo items once
     removeOriginalDemoDataOnce();
+
+    // 5. Load the latest inventory from AWS DynamoDB
+    await loadProductsFromAWS();
+
+    // 6. Render all website screens
     refreshAllViews();
     AmazonSNS.renderQueue();
 
