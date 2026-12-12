@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crusher Plant Spare Parts Inventory System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <!-- Industrial Crusher / Gear SVG Icon -->
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h2>ROCKCRUSH PRO</h2>
+                    <span>Spare Parts Inventory</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    <span>Dashboard</span>
+                </button>
+
+                <button class="nav-item" data-tab="inventory">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                        </path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                    <span>Inventory List</span>
+                </button>
+
+                <button class="nav-item" data-tab="barcode">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 5v14M6 5v14M10 5v14M14 5v14M17 5v14M21 5v14"></path>
+                    </svg>
+                    <span>Barcode Scanner</span>
+                </button>
+
+                <button class="nav-item" data-tab="issue">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 19V5M5 12l7-7 7 7"></path>
+                    </svg>
+                    <span>Issue Parts</span>
+                </button>
+
+                <button class="nav-item" data-tab="return">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M19 12l-7 7-7-7"></path>
+                    </svg>
+                    <span>Return Parts</span>
+                </button>
+
+                <button class="nav-item" data-tab="transactions">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="12 6 12 12 16 14"></polyline>
+                    </svg>
+                    <span>History Log</span>
+                </button>
+
+                <button class="nav-item" data-tab="notifications">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span>AWS SNS & Alerts</span>
+                    <span class="badge" id="alertCountBadge">0</span>
+                </button>
+            </nav>
+
+            <!-- SIDEBAR FOOTER -->
+            <div class="sidebar-footer">
+                <div class="scanner-ready-badge">
+                    <span class="pulse-dot"></span>
+                    <span>USB Scanner Ready</span>
+                </div>
+                <button class="btn-reset-demo" id="btnResetDemo" title="Reset sample products & demo data">
+                    Reset Demo Data
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="main-content">
+            <!-- TOP BAR -->
+            <header class="top-bar">
+                <div class="top-bar-title">
+                    <h1 id="pageTitle">Plant Operations Dashboard</h1>
+                    <p id="pageSubtitle">Real-time spare parts stock & equipment repair status</p>
+                </div>
+                <div class="top-bar-actions">
+                    <div class="datetime-display" id="currentDateTime"></div>
+                    <button class="btn btn-primary" id="openAddProductModalBtn">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Add New Product</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- TAB 1: DASHBOARD -->
+            <section class="tab-pane active" id="tab-dashboard">
+                <!-- STATS CARDS -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon icon-blue">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                                <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Products</h3>
+                            <div class="stat-value" id="statTotalProducts">0</div>
+                            <span class="stat-help">Cataloged SKUs</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-green">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Available Stock</h3>
+                            <div class="stat-value" id="statAvailableStock">0</div>
+                            <span class="stat-help">Total units in storeroom</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-orange">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" y1="8" x2="12" y2="12"></line>
+                                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Low-Stock Parts</h3>
+                            <div class="stat-value" id="statLowStock">0</div>
+                            <span class="stat-help text-warning">Requires urgent reorder</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon icon-purple">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Issued Units</h3>
+                            <div class="stat-value" id="statIssuedUnits">0</div>
+                            <span class="stat-help">Fitted on vehicles & machinery</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DASHBOARD LOWER SECTION: ALERTS & QUICK SCAN -->
+                <div class="dashboard-grid">
+                    <!-- LOW STOCK ALERT PANEL -->
+                    <div class="card alert-panel">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#f59e0b"
+                                    stroke-width="2">
+                                    <path
+                                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z">
+                                    </path>
+                                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                                </svg>
+                                <h2>Low Stock Alerts</h2>
+                            </div>
+                            <span class="badge badge-warning" id="dashboardAlertBadge">0 Critical</span>
+                        </div>
+                        <div class="card-body">
+                            <div id="lowStockAlertList" class="alert-items-list">
+                                <!-- Populated dynamically by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QUICK BARCODE SCANNER WIDGET -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#38bdf8"
+                                    stroke-width="2">
+                                    <path d="M3 5v14M6 5v14M10 5v14M14 5v14M17 5v14M21 5v14"></path>
+                                </svg>
+                                <h2>Quick Barcode Check</h2>
+                            </div>
+                            <span class="badge badge-info">USB Scanner Active</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="section-description">
+                                Scan using a USB barcode scanner or type manually and press <strong>Enter</strong> to
+                                instantly inspect part stock.
+                            </p>
+                            <div class="barcode-quick-input">
+                                <input type="text" id="quickBarcodeInput"
+                                    placeholder="Scan or enter Barcode ID (e.g. CRUSH-JAW-01)..." autocomplete="off">
+                                <button class="btn btn-secondary" id="btnQuickBarcodeSearch">Lookup</button>
+                            </div>
+                            <!-- Result Box -->
+                            <div id="quickScanResult" class="scan-result-container">
+                                <div class="empty-state-text">Ready for scan. Awaiting barcode input...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RECENT ACTIVITY TABLE -->
+                <div class="card mt-20">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Recent Spares Dispatched & Returned</h2>
+                        </div>
+                        <button class="btn-link" id="viewAllTransactionsBtn">View Full Log &rarr;</button>
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Product Name</th>
+                                    <th>Barcode</th>
+                                    <th>Quantity</th>
+                                    <th>Vehicle / Plant ID</th>
+                                    <th>Repair Reason</th>
+                                    <th>Worker</th>
+                                    <th>Date & Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactionsTableBody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: INVENTORY LIST -->
+            <section class="tab-pane" id="tab-inventory">
+                <div class="card">
+                    <div class="card-header inventory-header">
+                        <div class="filters-wrap">
+                            <div class="search-box">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                <input type="text" id="inventorySearchInput"
+                                    placeholder="Search by name, barcode, or category...">
+                            </div>
+                            <div class="select-box">
+                                <select id="categoryFilterSelect">
+                                    <option value="ALL">All Categories</option>
+                                    <option value="Crusher Machinery">Crusher Machinery</option>
+                                    <option value="Heavy Trucks / Dumpers">Heavy Trucks / Dumpers</option>
+                                    <option value="Conveyor Systems">Conveyor Systems</option>
+                                    <option value="Hydraulics & Fluids">Hydraulics & Fluids</option>
+                                    <option value="Screening & Sizing">Screening & Sizing</option>
+                                    <option value="Electrical & Sensors">Electrical & Sensors</option>
+                                </select>
+                            </div>
+                            <div class="select-box">
+                                <select id="stockStatusFilterSelect">
+                                    <option value="ALL">All Stock Levels</option>
+                                    <option value="LOW">Low Stock Alert</option>
+                                    <option value="OK">Normal Stock</option>
+                                    <option value="OUT">Out of Stock</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Barcode ID</th>
+                                    <th>Part / Product Name</th>
+                                    <th>Category</th>
+                                    <th>Available Qty</th>
+                                    <th>Min Required</th>
+                                    <th>Stock Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: BARCODE SCANNER TOOL -->
+            <section class="tab-pane" id="tab-barcode">
+                <div class="card barcode-scanner-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#38bdf8"
+                                stroke-width="2">
+                                <path d="M3 5v14M6 5v14M10 5v14M14 5v14M17 5v14M21 5v14"></path>
+                            </svg>
+                            <h2>Dedicated Barcode Terminal</h2>
+                        </div>
+                        <div class="badge badge-success">Hardware Ready: Connect any USB scanner</div>
+                    </div>
+                    <div class="card-body">
+                        <div class="scanner-instruction-banner">
+                            <div class="info-icon">ℹ️</div>
+                            <div>
+                                <strong>How USB Barcode Scanners work:</strong>
+                                Plug your standard handheld USB Barcode Scanner into your computer.
+                                Click inside the barcode box below (or it will auto-focus). When you scan any barcode on
+                                a spare parts box,
+                                the scanner will automatically type the code and press Enter. You can also type
+                                manually.
+                            </div>
+                        </div>
+
+                        <div class="scanner-form-box">
+                            <label for="terminalBarcodeInput">Scan Barcode / Enter Product ID:</label>
+                            <div class="input-with-button">
+                                <input type="text" id="terminalBarcodeInput"
+                                    placeholder="Scan barcode with scanner or type manually..." autofocus
+                                    autocomplete="off">
+                                <button class="btn btn-primary" id="btnTerminalScan">Find Spare Part</button>
+                            </div>
+                        </div>
+
+                        <!-- Barcode Matching Result Display -->
+                        <div id="terminalResultContainer" class="terminal-result-panel">
+                            <div class="placeholder-box">
+                                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#475569"
+                                    stroke-width="1.5">
+                                    <path d="M3 5v14M6 5v14M10 5v14M14 5v14M17 5v14M21 5v14"></path>
+                                </svg>
+                                <p>No barcode scanned yet. Point scanner at barcode or enter code above.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: ISSUE PARTS -->
+            <section class="tab-pane" id="tab-issue">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#f43f5e"
+                                stroke-width="2">
+                                <path d="M12 19V5M5 12l7-7 7 7"></path>
+                            </svg>
+                            <h2>Issue Spare Part to Equipment / Vehicle</h2>
+                        </div>
+                        <span class="badge badge-danger">Decreases Storeroom Stock</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="section-description">
+                            Record parts taken out of storage for breakdown repair or scheduled maintenance. Stock will
+                            automatically be deducted.
+                        </p>
+                        <form id="issuePartForm" class="styled-form">
+                            <div class="form-grid">
+                                <!-- Spare Part Selection -->
+                                <div class="form-group full-width">
+                                    <label for="issueProductSelect">Select Spare Part to Issue: <span
+                                            class="required">*</span></label>
+                                    <select id="issueProductSelect" required>
+                                        <option value="">-- Choose Spare Part (Barcode & Name) --</option>
+                                    </select>
+                                    <small class="field-hint" id="issueSelectedStockHint">Select a product to view
+                                        currently available units.</small>
+                                </div>
+
+                                <!-- Vehicle / Equipment Type -->
+                                <div class="form-group">
+                                    <label for="issueEquipmentType">Vehicle or Equipment Type: <span
+                                            class="required">*</span></label>
+                                    <select id="issueEquipmentType" required>
+                                        <option value="">-- Select Equipment Type --</option>
+                                        <option value="Dumper Truck">Dumper Truck (Heavy Haul)</option>
+                                        <option value="Jaw Crusher (Primary)">Jaw Crusher (Primary)</option>
+                                        <option value="Cone Crusher (Secondary)">Cone Crusher (Secondary)</option>
+                                        <option value="VSI Crusher (Tertiary)">VSI Crusher (Tertiary)</option>
+                                        <option value="Vibrating Screen">Vibrating Screen</option>
+                                        <option value="Conveyor Belt Line">Conveyor Belt Line</option>
+                                        <option value="Excavator">Excavator / Backhoe</option>
+                                        <option value="Wheel Loader">Wheel Loader</option>
+                                        <option value="Diesel Generator">Stationary Generator</option>
+                                        <option value="Other Plant Equipment">Other Plant Equipment</option>
+                                    </select>
+                                </div>
+
+                                <!-- Registration / Plant ID -->
+                                <div class="form-group">
+                                    <label for="issueEquipmentId">Vehicle Reg No. / Equipment ID: <span
+                                            class="required">*</span></label>
+                                    <input type="text" id="issueEquipmentId"
+                                        placeholder="e.g. MH-12-AB-4050 or CRUSH-JAW-01" required>
+                                    <small class="field-hint">Fleet number or machine tag</small>
+                                </div>
+
+                                <!-- Repair Reason -->
+                                <div class="form-group">
+                                    <label for="issueReason">Repair Reason: <span class="required">*</span></label>
+                                    <select id="issueReason" required>
+                                        <option value="">-- Select Repair Reason --</option>
+                                        <option value="Tyre Breakdown">Tyre Breakdown / Puncture</option>
+                                        <option value="Accident Damage">Accident Damage</option>
+                                        <option value="Scheduled Maintenance">Scheduled Maintenance / Overhaul</option>
+                                        <option value="Wear and Tear">Routine Wear and Tear Replacement</option>
+                                        <option value="Emergency Breakdown">Emergency Mechanical Breakdown</option>
+                                        <option value="Hydraulic Oil Leakage">Hydraulic Oil Leakage / Burst Hose
+                                        </option>
+                                        <option value="Electrical Fault">Electrical / Sensor Malfunction</option>
+                                        <option value="Other Repair Work">Other Repair Work</option>
+                                    </select>
+                                </div>
+
+                                <!-- Quantity to Issue -->
+                                <div class="form-group">
+                                    <label for="issueQuantity">Quantity to Issue: <span
+                                            class="required">*</span></label>
+                                    <input type="number" id="issueQuantity" min="1" value="1" required>
+                                    <small class="field-hint">Must not exceed currently available stock</small>
+                                </div>
+
+                                <!-- Worker Name -->
+                                <div class="form-group full-width">
+                                    <label for="issueWorkerName">Mechanic / Worker Name: <span
+                                            class="required">*</span></label>
+                                    <input type="text" id="issueWorkerName"
+                                        placeholder="Full name of mechanic or operator taking the part" required>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="reset" class="btn btn-secondary">Clear Form</button>
+                                <button type="submit" class="btn btn-danger">Confirm Issue & Update Stock</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: RETURN PARTS -->
+            <section class="tab-pane" id="tab-return">
+                <div class="card form-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#10b981"
+                                stroke-width="2">
+                                <path d="M12 5v14M19 12l-7 7-7-7"></path>
+                            </svg>
+                            <h2>Return Unused or Salvaged Spare Parts</h2>
+                        </div>
+                        <span class="badge badge-success">Increases Storeroom Stock</span>
+                    </div>
+                    <div class="card-body">
+                        <p class="section-description">
+                            Use this form when workers bring back unused parts from repair jobs or reconditioned
+                            components. Available stock will be restored immediately.
+                        </p>
+                        <form id="returnPartForm" class="styled-form">
+                            <div class="form-grid">
+                                <!-- Spare Part Selection -->
+                                <div class="form-group full-width">
+                                    <label for="returnProductSelect">Select Spare Part to Return: <span
+                                            class="required">*</span></label>
+                                    <select id="returnProductSelect" required>
+                                        <option value="">-- Choose Spare Part (Barcode & Name) --</option>
+                                    </select>
+                                    <small class="field-hint" id="returnSelectedStockHint">Select a product to view
+                                        current stock level.</small>
+                                </div>
+
+                                <!-- Return Quantity -->
+                                <div class="form-group">
+                                    <label for="returnQuantity">Quantity to Return: <span
+                                            class="required">*</span></label>
+                                    <input type="number" id="returnQuantity" min="1" value="1" required>
+                                </div>
+
+                                <!-- Worker Returning -->
+                                <div class="form-group">
+                                    <label for="returnWorkerName">Worker Name (Returning): <span
+                                            class="required">*</span></label>
+                                    <input type="text" id="returnWorkerName"
+                                        placeholder="Name of technician returning the part" required>
+                                </div>
+
+                                <!-- Return Condition / Reason -->
+                                <div class="form-group full-width">
+                                    <label for="returnReason">Return Condition / Notes: <span
+                                            class="required">*</span></label>
+                                    <select id="returnReason" required>
+                                        <option value="Unused Surplus (New)">Unused Surplus (New & Unopened)</option>
+                                        <option value="Wrong Part Issued">Wrong Part Issued (Not Needed)</option>
+                                        <option value="Salvaged / Reusable">Salvaged / Tested Reusable Spare</option>
+                                        <option value="Cancelled Maintenance">Cancelled Maintenance Task</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="reset" class="btn btn-secondary">Clear Form</button>
+                                <button type="submit" class="btn btn-success">Confirm Return & Increase Stock</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 6: TRANSACTION HISTORY -->
+            <section class="tab-pane" id="tab-transactions">
+                <div class="card">
+                    <div class="card-header inventory-header">
+                        <div class="filters-wrap">
+                            <div class="search-box">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="11" cy="11" r="8"></circle>
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                </svg>
+                                <input type="text" id="transactionSearchInput"
+                                    placeholder="Filter by product, worker, vehicle ID, or reason...">
+                            </div>
+                            <div class="select-box">
+                                <select id="transactionTypeFilter">
+                                    <option value="ALL">All Transactions</option>
+                                    <option value="ISSUE">Issued Only (Dispatched)</option>
+                                    <option value="RETURN">Returned Only (Restocked)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-secondary" id="btnClearHistory">Clear Log</button>
+                        </div>
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Type</th>
+                                    <th>Spare Part</th>
+                                    <th>Barcode</th>
+                                    <th>Qty</th>
+                                    <th>Equipment / Vehicle ID</th>
+                                    <th>Reason / Condition</th>
+                                    <th>Worker</th>
+                                    <th>Timestamp</th>
+                                </tr>
+                            </thead>
+                            <tbody id="fullTransactionsTableBody">
+                                <!-- Populated dynamically by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 7: AWS SNS & NOTIFICATION ARCHITECTURE -->
+            <section class="tab-pane" id="tab-notifications">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <!-- Cloud / AWS Icon -->
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#38bdf8"
+                                stroke-width="2">
+                                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path>
+                            </svg>
+                            <h2>Amazon SNS Email Notification Architecture</h2>
+                        </div>
+                        <span class="badge badge-info">Prepared For AWS Integration</span>
+                    </div>
+                    <div class="card-body">
+                        <!-- ARCHITECTURE EXPLANATION BANNER -->
+                        <div class="aws-integration-banner">
+                            <div class="aws-logo-box">
+                                <h3>AWS SNS</h3>
+                                <span>Architecture Ready</span>
+                            </div>
+                            <div class="aws-info-text">
+                                <h4>How Amazon SNS (Simple Notification Service) Works in this Application:</h4>
+                                <p>
+                                    Whenever an inventory item's stock drops <strong>at or below its minimum
+                                        threshold</strong>
+                                    (e.g., when a mechanic issues a crusher mantle or truck tyre), the internal event
+                                    dispatcher triggers a notification payload.
+                                    Below is the ready-to-wire structure configured to dispatch emails or SMS directly
+                                    to the plant inventory manager.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- SNS CONFIGURATION PANEL (MOCK / PREPARATION) -->
+                        <div class="sns-config-grid mt-20">
+                            <div class="sns-card">
+                                <h3>⚙️ Amazon SNS Configuration Mock</h3>
+                                <div class="form-group">
+                                    <label>AWS Region:</label>
+                                    <input type="text" value="us-east-1 (N. Virginia)" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>SNS Topic ARN (Prepared):</label>
+                                    <input type="text"
+                                        value="arn:aws:sns:us-east-1:123456789012:CrusherPlant-LowStockAlerts" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Plant Manager Email Endpoint:</label>
+                                    <input type="text" value="manager.plant@crusheroperations.com" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label>Notification Dispatcher Status:</label>
+                                    <div class="status-indicator-box">
+                                        <span class="status-pill status-ready">🟢 Event Dispatcher Active</span>
+                                        <small>(Logging to simulated AWS event queue below)</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" id="btnTestSnsAlert">
+                                    Simulate Dispatching Test SNS Alert
+                                </button>
+                            </div>
+
+                            <!-- SNS OUTBOX / DISPATCH LOG -->
+                            <div class="sns-card">
+                                <h3>📡 AWS SNS Dispatched Notification Queue</h3>
+                                <p class="small-text">Real-time log of payloads formatted for Amazon SNS publish
+                                    requests:</p>
+                                <div id="snsDispatchQueue" class="sns-queue-box">
+                                    <!-- Populated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL: ADD NEW PRODUCT -->
+    <div class="modal-backdrop" id="addProductModal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3>Add New Spare Part / Product</h3>
+                <button class="modal-close-btn" id="closeAddProductModalBtn">&times;</button>
+            </div>
+            <form id="addProductForm">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="newProductName">Product Name: <span class="required">*</span></label>
+                        <input type="text" id="newProductName"
+                            placeholder="e.g. Jaw Crusher Fixed Plate, Truck Tyre 12.00R20" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newProductBarcode">Barcode ID / Part Number: <span class="required">*</span></label>
+                        <input type="text" id="newProductBarcode" placeholder="e.g. CRUSH-JAW-01 or TRK-TYR-101"
+                            required>
+                        <small class="field-hint">Used for USB barcode scanner matching</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newProductCategory">Category: <span class="required">*</span></label>
+                        <select id="newProductCategory" required>
+                            <option value="">-- Choose Category --</option>
+                            <option value="Crusher Machinery">Crusher Machinery (Jaws, Cones, Mantles)</option>
+                            <option value="Heavy Trucks / Dumpers">Heavy Trucks / Dumpers (Tyres, Springs, Brakes)
+                            </option>
+                            <option value="Conveyor Systems">Conveyor Systems (Rollers, Belts, Pulleys)</option>
+                            <option value="Hydraulics & Fluids">Hydraulics & Fluids (Pumps, Filters, Hoses)</option>
+                            <option value="Screening & Sizing">Screening & Sizing (Mesh, Springs, Bearings)</option>
+                            <option value="Electrical & Sensors">Electrical & Sensors (Motors, Cables, Relays)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newProductQuantity">Initial Quantity in Stock: <span
+                                    class="required">*</span></label>
+                            <input type="number" id="newProductQuantity" min="0" value="5" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newProductMinStock">Minimum Stock Alert Threshold: <span
+                                    class="required">*</span></label>
+                            <input type="number" id="newProductMinStock" min="1" value="2" required>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelAddProductModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Part to Inventory</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- SCRIPT FILE -->
+    <script src="script.js"></script>
+</body>
+
+</html>
